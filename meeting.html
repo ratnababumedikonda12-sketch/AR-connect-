@@ -473,7 +473,7 @@ padding:20px;
 async function verifyMeetingPassword(){
 
   const input=document.getElementById("meetingPassword");
-1372  const status=document.getElementById("passwordStatus");
+const status=document.getElementById("passwordStatus");
 
   const meetingId =
     new URLSearchParams(location.search).get("meeting") || "main";
