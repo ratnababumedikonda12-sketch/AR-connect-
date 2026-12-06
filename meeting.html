@@ -1498,7 +1498,15 @@ async function startARPeerEngine(){
     });
 
     arPeer.on("error", error=>{
-      console.error("❌ PeerJS error:",error);
+      console.error("❌ PeerJS error:", error);
+      const msg = "PeerJS Error: " + (error.type || error.name || "unknown") +
+        " - " + (error.message || String(error));
+      setStatus("❌ " + msg);
+    });
+
+    arPeer.on("disconnected", ()=>{
+      console.warn("⚠️ PeerJS disconnected");
+      setStatus("⚠️ PeerJS disconnected. Reconnecting...");
     });
 
     arPeer.on("call", call=>{
